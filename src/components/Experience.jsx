@@ -4,29 +4,21 @@ import SectionHeading from './SectionHeading'
 import Reveal from './Reveal'
 import './Experience.css'
 
-// One job card. Splitting the card into its own component keeps
-// Experience() short and lets each card have its OWN state.
-function JobCard({ job }) {
-  // Each card remembers by itself whether its details are open
+// One product inside a job. Splitting it into its own component means
+// each product has its OWN state, so its details open independently.
+function ProductBlock({ product }) {
+  // Each product remembers by itself whether its details are open
   const [open, setOpen] = useState(false)
 
   return (
-    <article className="job" style={{ '--accent': `var(--${job.color})` }}>
-      <header className="job__header">
-        <div>
-          <p className="job__company">{job.company}</p>
-          <h3 className="job__role">{job.role}</h3>
-          <p className="job__product">{job.product}</p>
-        </div>
-        <span className="job__dates">{job.dates}</span>
-      </header>
+    <div className="product">
+      <h4 className="job__product">{product.name}</h4>
+      <p className="job__summary">{product.summary}</p>
 
-      <p className="job__summary">{job.summary}</p>
-
-      {/* Render the stats row only when this job has stats */}
-      {job.stats.length > 0 && (
+      {/* Render the stats row only when this product has stats */}
+      {product.stats.length > 0 && (
         <dl className="job__stats">
-          {job.stats.map((stat) => (
+          {product.stats.map((stat) => (
             <div key={stat.label} className="job__stat">
               <dt>{stat.label}</dt>
               <dd>{stat.value}</dd>
@@ -49,17 +41,37 @@ function JobCard({ job }) {
       {/* `open && (...)`: when `open` is false, nothing renders */}
       {open && (
         <ul className="job__highlights">
-          {job.highlights.map((point) => (
+          {product.highlights.map((point) => (
             <li key={point}>{point}</li>
           ))}
         </ul>
       )}
 
       <ul className="tag-list">
-        {job.stack.map((tech) => (
+        {product.stack.map((tech) => (
           <li key={tech} className="tag">{tech}</li>
         ))}
       </ul>
+    </div>
+  )
+}
+
+// One job card: company, role and dates, then one block per product.
+// Components can be nested: JobCard renders ProductBlocks.
+function JobCard({ job }) {
+  return (
+    <article className="job" style={{ '--accent': `var(--${job.color})` }}>
+      <header className="job__header">
+        <div>
+          <p className="job__company">{job.company}</p>
+          <h3 className="job__role">{job.role}</h3>
+        </div>
+        <span className="job__dates">{job.dates}</span>
+      </header>
+
+      {job.products.map((product) => (
+        <ProductBlock key={product.name} product={product} />
+      ))}
     </article>
   )
 }

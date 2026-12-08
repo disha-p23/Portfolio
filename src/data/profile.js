@@ -15,6 +15,7 @@ export const profile = {
   // cycles through these phrases.
   rotatingWords: [
     'makes games',
+    'edits reels',
     'reads contracts',
     'writes reports',
     'spots wounds',
@@ -23,13 +24,14 @@ export const profile = {
   intro:
     'Final-year CSE (AI-ML) student who likes shipping more than slideware. ' +
     'Lately: agent pipelines that turn a one-line idea into a playable game, ' +
-    'and RAG systems that can cite the exact clause they got an answer from.',
+    'agents that cut gameplay into Instagram reels, and RAG systems that can ' +
+    'cite the exact clause they got an answer from.',
 
   links: {
     email: 'dparekh@gitam.in',
     github: 'https://github.com/disha-p23',
-    // TODO(you): paste your LinkedIn URL here. Left empty, the link is hidden.
-    linkedin: 'www.linkedin.com/in/disha-parekh-23p',
+    // Full URLs must start with https:// or the browser treats them as a page on this site
+    linkedin: 'https://www.linkedin.com/in/disha-parekh-23p',
   },
 
   // Little sticker labels that float around the hero
@@ -49,6 +51,8 @@ export const navLinks = [
 export const marquee = [
   'Agentic pipelines',
   'RAG with citations',
+  'LLM critics',
+  'Multimodal LLMs',
   'LangGraph',
   'AWS Bedrock',
   'Azure OpenAI',
@@ -59,47 +63,74 @@ export const marquee = [
 
 // ── WORK ─────────────────────────────────────────────────────
 // `color` picks the card's accent. It can be any token from index.css.
+// A job can hold several `products`; each gets its own block in the card.
 export const experience = [
   {
     company: 'Sindric Labs',
     role: 'Junior AI Engineer',
-    dates: 'Aug – Nov 2026',
-    product: 'GameAlpha, an AI game generator',
+    dates: 'Aug – Dec 2026',
     color: 'pink',
-    summary:
-      'Type a sentence, get a game you can play in the browser. I worked on the ' +
-      'agent pipeline behind that: checking the prompt, planning the game, finding ' +
-      'art, writing the code, building it, fixing it when the build broke, and ' +
-      'publishing it.',
-    stats: [
-      { value: '$0.85–1.15', label: 'cost per game' },
-      { value: '6–9 min', label: 'prompt to playable' },
-      { value: '~1,300', label: 'licence-checked art assets' },
+    products: [
+      {
+        name: 'GameAlpha · AI game generator',
+        summary:
+          'Type a sentence, get a game you can play in the browser. I worked on the ' +
+          'agent pipeline behind that: checking the prompt, planning the game, finding ' +
+          'art, writing the code, building it, fixing it when the build broke, and ' +
+          'publishing it.',
+        stats: [
+          { value: '$0.85–1.15', label: 'cost per game' },
+          { value: '6–9 min', label: 'prompt to playable' },
+          { value: '~1,300', label: 'licence-checked art assets' },
+        ],
+        highlights: [
+          'Split huge LLM outputs into reusable level pieces and added automatic build-repair loops, which brought cost and time per game down to the numbers above.',
+          'Wrote a level solver that plays every generated level and fails the build if one can’t be finished, so unbeatable games never reach players.',
+          'Set up art search over Titan embeddings, with Stability AI on Bedrock filling in only the objects the library was missing, cached so nothing is drawn twice.',
+          'Swapped five fixed genres for reusable game kits (puzzle, card, word, quiz, arcade) and built a platformer engine.',
+        ],
+        stack: ['NestJS', 'PostgreSQL', 'Redis / BullMQ', 'AWS Bedrock', 'S3', 'CodeBuild', 'Phaser 3', 'TypeScript'],
+      },
+      {
+        name: 'GameAlpha · AI marketing content agent',
+        summary:
+          'Gameplay recordings go in; Instagram reels and carousels come out. ' +
+          'Agents plan, write, cut and voice each post, and a person approves ' +
+          'every one before it goes live.',
+        stats: [
+          { value: '8', label: 'metrics the LLM critic scores' },
+          { value: '4', label: 'Creator agent roles' },
+          { value: '100%', label: 'of posts human-approved' },
+        ],
+        highlights: [
+          'Designed a multi-stage Creator agent (strategist, writer, visual director, audio director) with an LLM critic that scores every reel and sends each fix back to the stage that caused it.',
+          'Built a footage library where a multimodal LLM logs each clip’s segments, best moments and content, plus a content calendar that rotates game and website posts.',
+          'Built the editing engine: beat-synced cuts, Amazon Polly voiceover and native-style captions.',
+        ],
+        stack: ['LangGraph', 'NestJS', 'Prisma', 'AWS Bedrock (Claude)', 'Amazon Polly', 'ffmpeg'],
+      },
     ],
-    highlights: [
-      'Split huge LLM outputs into reusable level pieces and added automatic build-repair loops, which brought cost and time per game down to the numbers above.',
-      'Wrote a level solver that plays every generated level and fails the build if one can’t be finished, so unbeatable games never reach players.',
-      'Set up art search over Titan embeddings, with Stability AI on Bedrock filling in only the objects the library was missing, cached so nothing is drawn twice.',
-      'Swapped five fixed genres for reusable game kits (puzzle, card, word, quiz, arcade) and built a platformer engine.',
-    ],
-    stack: ['NestJS', 'PostgreSQL', 'Redis / BullMQ', 'AWS Bedrock', 'S3', 'CodeBuild', 'Phaser 3', 'TypeScript'],
   },
   {
     company: 'Tata Consultancy Services',
     role: 'GenAI Intern',
     dates: 'May – Jul 2026',
-    product: 'Primark Licensing AI',
     color: 'blue',
-    summary:
-      'A platform for licensing contracts and royalties. It reads uploaded ' +
-      'contracts, pulls out the terms that matter, and answers questions about ' +
-      'approved contracts with a citation for every answer.',
-    stats: [],
-    highlights: [
-      'Pulled contract terms out of documents with Azure Document Intelligence.',
-      'Built RAG Q&A on Azure AI Search and Azure OpenAI that cites its sources.',
+    products: [
+      {
+        name: 'Primark Licensing AI',
+        summary:
+          'A platform for licensing contracts and royalties. It reads uploaded ' +
+          'contracts, pulls out the terms that matter, and answers questions about ' +
+          'approved contracts with a citation for every answer.',
+        stats: [],
+        highlights: [
+          'Pulled contract terms out of documents with Azure Document Intelligence.',
+          'Built RAG Q&A on Azure AI Search and Azure OpenAI that cites its sources.',
+        ],
+        stack: ['TypeScript', 'FastAPI', 'PostgreSQL', 'Azure OpenAI', 'Azure AI Search', 'Document Intelligence'],
+      },
     ],
-    stack: ['TypeScript', 'FastAPI', 'PostgreSQL', 'Azure OpenAI', 'Azure AI Search', 'Document Intelligence'],
   },
 ]
 
@@ -149,9 +180,8 @@ export const achievement = {
   blurb:
     'Our team built an AI incident report generator: a multi-agent LangGraph ' +
     'pipeline that writes the post-outage report for you, plus a DSPy-tuned chatbot ' +
-    'on ChromaDB RAG and a dashboard for watching the LLMs at work. I worked on the ' +
-    'design of the agent pipeline.',
-  tags: ['LangGraph', 'DSPy', 'ChromaDB', 'LLM observability'],
+    'on ChromaDB RAG. I worked on the design of the agent pipeline.',
+  tags: ['LangGraph', 'DSPy', 'ChromaDB', 'Multi-agent'],
 }
 
 // ── SKILLS ───────────────────────────────────────────────────
@@ -160,7 +190,7 @@ export const skills = [
   {
     group: 'GenAI & LLMs',
     color: 'pink',
-    items: ['RAG', 'Agentic AI', 'Multi-agent systems', 'Prompt engineering', 'Vector databases', 'LangGraph', 'DSPy', 'Hugging Face'],
+    items: ['RAG', 'Agentic AI', 'Multi-agent systems', 'LLM-as-judge', 'Multimodal LLMs', 'Vector databases', 'LangGraph', 'DSPy', 'Hugging Face'],
   },
   {
     group: 'ML & Deep Learning',
@@ -170,12 +200,12 @@ export const skills = [
   {
     group: 'Cloud',
     color: 'blue',
-    items: ['AWS Bedrock', 'S3', 'CodeBuild', 'Azure OpenAI', 'Azure AI Search', 'Document Intelligence'],
+    items: ['AWS Bedrock', 'S3', 'CodeBuild', 'Polly', 'Azure OpenAI', 'Azure AI Search', 'Document Intelligence'],
   },
   {
     group: 'Backend & Data',
     color: 'orange',
-    items: ['FastAPI', 'NestJS', 'PostgreSQL', 'Redis', 'BullMQ', 'Pandas', 'NumPy', 'Matplotlib'],
+    items: ['FastAPI', 'NestJS', 'PostgreSQL', 'Prisma', 'Redis', 'BullMQ', 'ffmpeg'],
   },
 ]
 

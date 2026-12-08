@@ -53,9 +53,25 @@
   letter-spacing: -0.03em;
 }
 
+/* Each product inside a job is its own block */
+.product {
+  display: grid;
+  gap: var(--space-2);
+}
+
+/* a dashed divider between products in the same job */
+.product + .product {
+  padding-top: var(--space-3);
+  border-top: 2px dashed var(--ink);
+}
+
 .job__product {
-  font-weight: 600;
-  opacity: 0.7;
+  justify-self: start;
+  padding: 0.15rem 0.7rem;
+  font-size: 1.1rem;
+  background: var(--cream);
+  border: 2px solid var(--ink);
+  border-radius: 8px;
 }
 
 .job__dates {
