@@ -1,0 +1,198 @@
+/* ─────────────────────────────────────────────────────────────
+   GLOBAL STYLES
+   1. Design tokens (CSS custom properties / "variables")
+   2. A small reset so every browser starts from the same place
+   3. Reusable bits (buttons, stickers) used by many components
+   ───────────────────────────────────────────────────────────── */
+
+/* 1. DESIGN TOKENS
+   Define colors, fonts and spacing ONCE here, then use them everywhere
+   with var(--name). Change a value here and the whole site updates. */
+:root {
+  /* palette: bold and playful */
+  --cream: #fff4e0;
+  --ink: #16131f;
+  --pink: #ff4fa3;
+  --yellow: #ffd23f;
+  --mint: #3ddc97;
+  --blue: #4d6bff;
+  --orange: #ff7a3d;
+
+  /* type */
+  --font-display: 'Bricolage Grotesque', system-ui, sans-serif;
+  --font-mono: 'Space Mono', ui-monospace, monospace;
+
+  /* the signature "chunky" look: thick borders + hard, offset shadows */
+  --border: 3px solid var(--ink);
+  --shadow: 6px 6px 0 var(--ink);
+  --shadow-sm: 3px 3px 0 var(--ink);
+  --radius: 18px;
+
+  /* spacing scale */
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 2.5rem;
+  --space-5: 4rem;
+
+  --max-width: 1120px;
+}
+
+/* 2. RESET */
+*,
+*::before,
+*::after {
+  box-sizing: border-box; /* width now includes padding + border */
+  margin: 0;
+}
+
+html {
+  scroll-behavior: smooth; /* nav links glide instead of jumping */
+}
+
+body {
+  font-family: var(--font-display);
+  background-color: var(--cream);
+  color: var(--ink);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  /* stops tilted, extra-wide pieces (like the marquee) from causing sideways
+     scrolling. "clip" instead of "hidden" keeps the sticky navbar working. */
+  overflow-x: clip;
+  /* a subtle dotted-paper background, made purely with CSS */
+  background-image: radial-gradient(rgba(22, 19, 31, 0.12) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: inherit;
+}
+
+/* Keyboard users get a clear focus ring. Never remove these. */
+:focus-visible {
+  outline: 3px dashed var(--blue);
+  outline-offset: 4px;
+}
+
+/* Center content and cap its width */
+.container {
+  width: min(100% - 2.5rem, var(--max-width));
+  margin-inline: auto;
+}
+
+/* 3. REUSABLE PIECES */
+
+/* Button: lifts toward you on hover, presses in on click */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.85rem 1.5rem;
+  font: 700 1rem var(--font-display);
+  text-decoration: none;
+  color: var(--ink);
+  background: var(--yellow);
+  border: var(--border);
+  border-radius: 999px;
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.btn:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 5px 5px 0 var(--ink);
+}
+.btn:active {
+  transform: translate(3px, 3px);
+  box-shadow: 0 0 0 var(--ink);
+}
+.btn--pink {
+  background: var(--pink);
+}
+.btn--ghost {
+  background: white;
+}
+
+/* Visually hidden, but still read by screen readers */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Hidden until a keyboard user presses Tab, then it appears top-left */
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 100;
+  padding: 0.5rem 1rem;
+  font-weight: 700;
+  background: var(--yellow);
+  border: var(--border);
+  border-radius: 8px;
+}
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* Every page section gets the same vertical breathing room */
+.section {
+  padding-block: var(--space-5);
+  scroll-margin-top: 5rem; /* so the sticky navbar doesn't cover the heading */
+}
+
+/* Small rounded labels for tech names */
+.tag {
+  display: inline-block;
+  padding: 0.2rem 0.65rem;
+  font: 700 0.78rem var(--font-mono);
+  background: white;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+}
+
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  list-style: none;
+  padding: 0;
+}
+
+/* Scroll-reveal (used by Reveal.jsx): start lower and invisible... */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.34, 1.4, 0.64, 1);
+}
+/* ...and glide into place once the element is on screen */
+.reveal--visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* People who set "reduce motion" in their OS get no animations */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}

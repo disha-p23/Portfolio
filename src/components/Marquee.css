@@ -1,0 +1,40 @@
+.marquee {
+  overflow: hidden; /* clip the part of the track that's off screen */
+  padding-block: 1rem;
+  background: var(--ink);
+  color: var(--cream);
+  border-block: var(--border);
+  rotate: -1.5deg;
+  margin-inline: -2rem; /* wider than the screen so the tilted ends never show */
+}
+
+.marquee__track {
+  display: flex;
+  width: max-content; /* as wide as all the words, not the screen */
+  list-style: none;
+  padding: 0;
+  animation: scroll-left 32s linear infinite;
+}
+
+.marquee__track li {
+  padding-inline: 1.25rem;
+  font-size: 1.4rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.marquee__star {
+  margin-left: 1.25rem;
+  color: var(--yellow);
+}
+
+/* Hovering pauses it, so people can actually read it */
+.marquee:hover .marquee__track {
+  animation-play-state: paused;
+}
+
+@keyframes scroll-left {
+  to {
+    transform: translateX(-50%);
+  }
+}

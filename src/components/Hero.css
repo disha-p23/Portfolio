@@ -1,0 +1,116 @@
+.hero {
+  position: relative; /* the stickers are positioned relative to this box */
+  padding-block: var(--space-5) var(--space-5);
+  min-height: 82vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--space-3);
+}
+
+.hero__hello {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: fit-content;
+  padding: 0.35rem 1rem;
+  font: 700 0.95rem var(--font-mono);
+  background: var(--mint);
+  border: var(--border);
+  border-radius: 999px;
+  box-shadow: var(--shadow-sm);
+}
+
+/* @keyframes defines an animation; `animation` applies it */
+.hero__wave {
+  display: inline-block;
+  transform-origin: 70% 70%;
+  animation: wave 2.4s ease-in-out infinite;
+}
+
+@keyframes wave {
+  0%, 60%, 100% { transform: rotate(0deg); }
+  10%, 30% { transform: rotate(16deg); }
+  20%, 40% { transform: rotate(-8deg); }
+}
+
+.hero__title {
+  /* clamp(min, preferred, max): text scales with screen width
+     but never gets smaller than 2.6rem or larger than 6rem */
+  font-size: clamp(2.6rem, 8vw, 6rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  max-width: 14ch; /* "ch" = width of one character */
+}
+
+.hero__word {
+  display: inline-block;
+  padding: 0 0.15em;
+  color: var(--ink);
+  background: var(--yellow);
+  border: var(--border);
+  border-radius: 0.2em;
+  box-shadow: var(--shadow);
+  transform: rotate(-2deg);
+  animation: pop-in 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.4em) rotate(-8deg) scale(0.85);
+  }
+  to {
+    opacity: 1;
+    transform: rotate(-2deg);
+  }
+}
+
+.hero__intro {
+  max-width: 52ch;
+  font-size: 1.2rem;
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+/* ── Floating stickers ─────────────────────────────── */
+.hero__stickers {
+  list-style: none;
+  padding: 0;
+}
+
+.sticker {
+  position: absolute;
+  padding: 0.4rem 0.9rem;
+  font: 700 0.85rem var(--font-mono);
+  border: var(--border);
+  border-radius: 12px;
+  box-shadow: var(--shadow-sm);
+  /* --i comes from the style prop in Hero.jsx (0, 1, 2, 3...) */
+  rotate: calc(var(--i) * 7deg - 10deg);
+  animation: float 5s ease-in-out infinite;
+  animation-delay: calc(var(--i) * -1.2s);
+}
+
+/* :nth-child picks a sticker by position, giving each a spot and color */
+.sticker:nth-child(1) { top: 14%; right: 6%; background: var(--pink); }
+.sticker:nth-child(2) { top: 34%; right: 18%; background: var(--blue); color: white; }
+.sticker:nth-child(3) { top: 58%; right: 4%; background: var(--orange); }
+.sticker:nth-child(4) { bottom: 10%; right: 22%; background: white; }
+
+@keyframes float {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -14px; }
+}
+
+/* On smaller screens the stickers would sit on top of the text, so hide them */
+@media (max-width: 900px) {
+  .hero__stickers {
+    display: none;
+  }
+}

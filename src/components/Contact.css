@@ -1,0 +1,105 @@
+.contact {
+  position: relative;
+  overflow: hidden;
+  padding: var(--space-5) var(--space-4);
+  text-align: center;
+  background: var(--blue);
+  color: white;
+  border: var(--border);
+  border-radius: 32px;
+  box-shadow: 12px 12px 0 var(--ink);
+}
+
+/* Two big decorative blobs made from ::before / ::after */
+.contact::before,
+.contact::after {
+  content: '';
+  position: absolute;
+  z-index: 0;
+  border: var(--border);
+  border-radius: 50%;
+}
+.contact::before {
+  width: 220px;
+  aspect-ratio: 1;
+  top: -80px;
+  left: -60px;
+  background: var(--pink);
+}
+.contact::after {
+  width: 160px;
+  aspect-ratio: 1;
+  bottom: -60px;
+  right: -40px;
+  background: var(--yellow);
+}
+
+/* lift the real content above the blobs */
+.contact > * {
+  position: relative;
+  z-index: 1;
+}
+
+.contact__label {
+  font: 700 0.85rem var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.contact__title {
+  margin: var(--space-2) auto;
+  max-width: 18ch;
+  font-size: clamp(2.2rem, 6vw, 4.2rem);
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+}
+
+/* A hand-drawn style squiggle under one word, drawn with an inline SVG */
+.contact__squiggle {
+  color: var(--yellow);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 10'%3E%3Cpath d='M0 5 Q 5 0 10 5 T 20 5 T 30 5 T 40 5' fill='none' stroke='%23ffd23f' stroke-width='3'/%3E%3C/svg%3E")
+    repeat-x bottom / 30px 10px;
+  padding-bottom: 0.15em;
+}
+
+.contact__text {
+  margin-inline: auto;
+  max-width: 52ch;
+  font-size: 1.15rem;
+}
+
+.contact__actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-block: var(--space-4) var(--space-3);
+}
+
+.contact__socials {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-3);
+  padding: 0;
+  list-style: none;
+  font-weight: 800;
+}
+
+.contact__socials a {
+  text-decoration: none;
+  border-bottom: 3px solid var(--yellow);
+}
+
+.contact__socials a:hover {
+  color: var(--yellow);
+}
+
+@media (max-width: 600px) {
+  .contact {
+    padding: var(--space-4) var(--space-2);
+  }
+  /* long email addresses can wrap instead of overflowing */
+  .contact__actions .btn {
+    word-break: break-all;
+  }
+}

@@ -1,0 +1,145 @@
+.jobs {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.job {
+  position: relative;
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-4) var(--space-3) var(--space-3);
+  background: white;
+  border: var(--border);
+  border-radius: var(--radius);
+  box-shadow: 10px 10px 0 var(--accent), 10px 10px 0 3px var(--ink);
+  transition: transform 0.2s ease;
+}
+
+/* A colored "tab" stuck to the top of each card, like a folder */
+.job::before {
+  content: '';
+  position: absolute;
+  top: -3px;
+  left: var(--space-3);
+  width: 5rem;
+  height: 14px;
+  background: var(--accent);
+  border: var(--border);
+  border-top: none;
+  border-radius: 0 0 8px 8px;
+}
+
+/* Alternate the tilt: odd cards lean left, even cards lean right */
+.reveal:nth-child(odd) .job:hover { transform: rotate(-0.6deg); }
+.reveal:nth-child(even) .job:hover { transform: rotate(0.6deg); }
+
+.job__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.job__company {
+  font: 700 0.85rem var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.job__role {
+  font-size: clamp(1.6rem, 4vw, 2.3rem);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+.job__product {
+  font-weight: 600;
+  opacity: 0.7;
+}
+
+.job__dates {
+  padding: 0.3rem 0.8rem;
+  font: 700 0.85rem var(--font-mono);
+  background: var(--accent);
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.job__summary {
+  max-width: 70ch;
+  font-size: 1.05rem;
+}
+
+/* ── CSS GRID ───────────────────────────────────────
+   repeat(auto-fit, minmax(170px, 1fr)) means: "fit as many columns as you
+   can, each at least 170px wide, and share the leftover space equally."
+   That one line makes the row responsive with no media query. */
+.job__stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: var(--space-2);
+}
+
+.job__stat {
+  display: flex;
+  flex-direction: column-reverse; /* show the big number above its label */
+  padding: var(--space-2);
+  background: var(--cream);
+  border: 2px solid var(--ink);
+  border-radius: 12px;
+}
+
+.job__stat dd {
+  margin: 0;
+  font-size: 1.8rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.job__stat dt {
+  font: 0.8rem var(--font-mono);
+}
+
+.job__toggle {
+  justify-self: start; /* don't stretch to full width inside the grid */
+  padding: 0.4rem 0.9rem;
+  font: 700 0.9rem var(--font-mono);
+  color: var(--ink);
+  background: transparent;
+  border: 2px dashed var(--ink);
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.job__toggle:hover {
+  background: var(--accent);
+  border-style: solid;
+}
+
+.job__highlights {
+  display: grid;
+  gap: 0.6rem;
+  padding: 0;
+  list-style: none;
+  animation: pop-in-list 0.3s ease;
+}
+
+.job__highlights li {
+  position: relative;
+  padding-left: 1.75rem;
+  max-width: 75ch;
+}
+
+/* Custom bullet point */
+.job__highlights li::before {
+  content: '→';
+  position: absolute;
+  left: 0;
+  font-weight: 800;
+}
+
+@keyframes pop-in-list {
+  from { opacity: 0; transform: translateY(-8px); }
+}

@@ -1,0 +1,64 @@
+/* Class names follow "BEM": block__element--modifier
+   e.g. .navbar (block), .navbar__logo (part of it), .btn--pink (variant).
+   It keeps names readable and stops styles from colliding. */
+
+.navbar {
+  position: sticky; /* stays pinned to the top while you scroll */
+  top: 0;
+  z-index: 10;
+  padding-block: var(--space-2);
+}
+
+.navbar__inner {
+  display: flex; /* lay children out in a row */
+  justify-content: space-between; /* logo left, links right */
+  align-items: center;
+  gap: var(--space-2);
+  padding: 0.6rem 0.75rem 0.6rem 1.25rem;
+  background: white;
+  border: var(--border);
+  border-radius: 999px;
+  box-shadow: var(--shadow-sm);
+}
+
+.navbar__logo {
+  font-weight: 800;
+  font-size: 1.35rem;
+  text-decoration: none;
+  letter-spacing: -0.02em;
+}
+
+.navbar__dot {
+  color: var(--pink);
+}
+
+.navbar__links {
+  display: flex;
+  gap: 0.25rem;
+  list-style: none;
+  padding: 0;
+}
+
+.navbar__links a {
+  display: block;
+  padding: 0.4rem 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: 999px;
+  transition: background 0.15s;
+}
+
+.navbar__links a:hover {
+  background: var(--yellow);
+}
+
+/* Media query: these rules apply only on screens narrower than 600px */
+@media (max-width: 600px) {
+  .navbar__links a {
+    padding: 0.4rem 0.5rem;
+    font-size: 0.9rem;
+  }
+  .navbar__links li:last-child {
+    display: none; /* hide "Contact" on phones; the hero has a button for it */
+  }
+}

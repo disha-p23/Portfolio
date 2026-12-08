@@ -1,0 +1,154 @@
+/* ── BENTO GRID ─────────────────────────────────────
+   6 equal columns. Each tile then says how many columns it spans.
+   Tiles sit in the order they appear in the HTML. */
+.bento {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: var(--space-2);
+}
+
+.bento__tile {
+  display: flex; /* lets the card inside stretch to the tile's full height */
+}
+
+.bento__tile > * {
+  width: 100%;
+}
+
+/* row 1: Languages (small) + GenAI (big) + Education (tall, 2 rows) */
+.bento__tile--0 { grid-column: span 2; }
+.bento__tile--1 { grid-column: span 2; }
+.bento__tile--edu {
+  grid-column: 5 / span 2; /* start at column line 5, span 2 */
+  grid-row: 1 / span 2;
+}
+/* row 2: ML + Cloud  /  row 3: Backend across the full width */
+.bento__tile--2 { grid-column: span 2; }
+.bento__tile--3 { grid-column: span 2; }
+.bento__tile--4 { grid-column: 1 / -1; } /* -1 = the last line: full width */
+
+.skill-card,
+.edu-card {
+  padding: var(--space-3);
+  border: var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.skill-card {
+  background: white;
+}
+
+.skill-card:hover,
+.edu-card:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: var(--shadow);
+}
+
+.skill-card__title {
+  display: inline-block;
+  margin-bottom: var(--space-2);
+  padding: 0.1rem 0.6rem;
+  font-size: 1.15rem;
+  background: var(--accent);
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+}
+
+.skill-card__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+  padding: 0;
+  list-style: none;
+  font-weight: 600;
+}
+
+/* a little colored dot before each skill */
+.skill-card__list li::before {
+  content: '';
+  display: inline-block;
+  width: 0.5rem;
+  aspect-ratio: 1;
+  margin-right: 0.4rem;
+  vertical-align: middle;
+  background: var(--accent);
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+}
+
+.edu-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  background: var(--ink);
+  color: var(--cream);
+}
+
+.edu-card__label {
+  font: 700 0.8rem var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--yellow);
+}
+
+.edu-card__school {
+  font-size: 1.5rem;
+  line-height: 1.15;
+}
+
+.edu-card__dates {
+  font: 0.85rem var(--font-mono);
+  opacity: 0.75;
+}
+
+.edu-card__score {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-top: auto; /* push the score to the bottom of the tall card */
+  padding-top: var(--space-2);
+}
+
+.edu-card__score strong {
+  font-size: 3.5rem;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: var(--mint);
+}
+
+.edu-card__score span {
+  font: 0.85rem var(--font-mono);
+}
+
+/* Tablet: 2 columns, education card goes full width at the end */
+@media (max-width: 900px) {
+  .bento {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .bento__tile--0,
+  .bento__tile--1,
+  .bento__tile--2,
+  .bento__tile--3 {
+    grid-column: span 1;
+  }
+  .bento__tile--4,
+  .bento__tile--edu {
+    grid-column: 1 / -1;
+    grid-row: auto;
+  }
+}
+
+/* Phone: everything stacks in one column */
+@media (max-width: 600px) {
+  .bento {
+    grid-template-columns: 1fr;
+  }
+  .bento__tile--0,
+  .bento__tile--1,
+  .bento__tile--2,
+  .bento__tile--3 {
+    grid-column: 1 / -1;
+  }
+}

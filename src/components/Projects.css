@@ -1,0 +1,137 @@
+/* ── Trophy banner ───────────────────────────────── */
+.trophy {
+  display: flex;
+  gap: var(--space-3);
+  align-items: flex-start;
+  margin-bottom: var(--space-4);
+  padding: var(--space-3);
+  background: var(--yellow);
+  border: var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  /* diagonal stripes made with a repeating gradient: no image needed */
+  background-image: repeating-linear-gradient(
+    -45deg,
+    transparent 0 22px,
+    rgba(255, 255, 255, 0.35) 22px 44px
+  );
+}
+
+.trophy__icon {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 4.5rem;
+  aspect-ratio: 1;
+  font-size: 2.5rem;
+  background: white;
+  border: var(--border);
+  border-radius: 50%;
+  animation: bounce 2s ease-in-out infinite;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0) rotate(-8deg); }
+  50% { transform: translateY(-8px) rotate(8deg); }
+}
+
+.trophy__label {
+  font: 700 0.8rem var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.trophy__title {
+  font-size: clamp(1.4rem, 3.5vw, 2rem);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.trophy__blurb {
+  margin-block: 0.5rem 1rem;
+  max-width: 70ch;
+}
+
+/* ── Project cards ───────────────────────────────── */
+.projects {
+  display: grid;
+  /* responsive grid: 3 columns on desktop, fewer as the screen narrows */
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: var(--space-3);
+}
+
+/* make every Reveal wrapper (and so every card) fill its grid cell */
+.projects > .reveal {
+  display: flex;
+}
+
+.project {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  width: 100%;
+  padding: var(--space-3);
+  background: white;
+  border: var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  /* --tilt-x / --tilt-y are set by JavaScript in handleMove() */
+  transform: perspective(800px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+  transition: transform 0.15s ease-out, box-shadow 0.2s;
+}
+
+.project:hover {
+  box-shadow: 10px 10px 0 var(--accent), 10px 10px 0 3px var(--ink);
+}
+
+.project__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.project__emoji {
+  display: grid;
+  place-items: center;
+  width: 3.5rem;
+  aspect-ratio: 1;
+  font-size: 1.8rem;
+  background: var(--accent);
+  border: var(--border);
+  border-radius: 14px;
+}
+
+.project__status {
+  padding: 0.2rem 0.7rem;
+  font: 700 0.75rem var(--font-mono);
+  background: var(--cream);
+  border: 2px dashed var(--ink);
+  border-radius: 999px;
+}
+
+.project__title {
+  font-size: 1.5rem;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.project__blurb {
+  flex-grow: 1; /* pushes the tags and link to the bottom so cards line up */
+}
+
+.project__link {
+  align-self: flex-start;
+  font-weight: 800;
+  text-decoration: none;
+  border-bottom: 3px solid var(--accent);
+}
+
+.project__link:hover {
+  background: var(--accent);
+}
+
+@media (max-width: 600px) {
+  .trophy {
+    flex-direction: column;
+  }
+}
